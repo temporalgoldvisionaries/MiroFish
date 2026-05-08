@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MiroFish</string>
+    <string name="step1_title">Graph Build</string>
+    <string name="step2_title">Env Setup</string>
+    <string name="step3_title">Simulation</string>
+    <string name="step4_title">Report</string>
+    <string name="step5_title">Interview</string>
+    <string name="server_starting">Starting local server…</string>
+    <string name="server_ready">Server ready</string>
+    <string name="server_error">Server failed to start</string>
+</resources>

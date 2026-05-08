@@ -37,16 +37,24 @@ class Config:
     
     # 文件上传配置
     MAX_CONTENT_LENGTH = 50 * 1024 * 1024  # 50MB
-    UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), '../uploads')
+    # MIROFISH_UPLOAD_FOLDER is set by server_entry.py when running on Android
+    UPLOAD_FOLDER = os.environ.get(
+        'MIROFISH_UPLOAD_FOLDER',
+        os.path.join(os.path.dirname(__file__), '../uploads')
+    )
     ALLOWED_EXTENSIONS = {'pdf', 'md', 'txt', 'markdown'}
-    
+
     # 文本处理配置
     DEFAULT_CHUNK_SIZE = 500  # 默认切块大小
     DEFAULT_CHUNK_OVERLAP = 50  # 默认重叠大小
-    
+
     # OASIS模拟配置
     OASIS_DEFAULT_MAX_ROUNDS = int(os.environ.get('OASIS_DEFAULT_MAX_ROUNDS', '10'))
-    OASIS_SIMULATION_DATA_DIR = os.path.join(os.path.dirname(__file__), '../uploads/simulations')
+    OASIS_SIMULATION_DATA_DIR = os.path.join(
+        os.environ.get('MIROFISH_UPLOAD_FOLDER',
+                       os.path.join(os.path.dirname(__file__), '../uploads')),
+        'simulations'
+    )
     
     # OASIS平台可用动作配置
     OASIS_TWITTER_ACTIONS = [
